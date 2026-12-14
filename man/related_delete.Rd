@@ -12,10 +12,13 @@ related_delete(id, url = get_default_url(), key = get_default_key(), ...)
 \item{url}{Base url to use. Default: https://data.ontario.ca See
 also \code{\link[=ckanr_setup]{ckanr_setup()}} and \code{\link[=get_default_url]{get_default_url()}}.}
 
-\item{key}{A privileged CKAN API key, Default: your key set with
+\item{key}{A privileged CKAN API key. Default: your key set with
 \code{\link{ckanr_setup}}}
 
 \item{...}{Curl args passed on to \link[crul:verb-POST]{crul::verb-POST} (optional)}
+}
+\value{
+(logical) TRUE when the function deletes the related item successfully.
 }
 \description{
 Delete a related item.
@@ -26,9 +29,11 @@ Delete a related item.
 ckanr_setup(url = "https://demo.ckan.org/", key = getOption("ckan_demo_key"))
 
 # create a package and a related item
-res <- package_create("hello-venus2") \%>\%
-   related_create(title = "my resource",
-                  type = "visualization")
+res <- package_create("hello-venus2") |>
+  related_create(
+    title = "my resource",
+    type = "visualization"
+  )
 
 # show the related item
 related_delete(res)

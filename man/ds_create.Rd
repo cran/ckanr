@@ -13,6 +13,7 @@ ds_create(
   records = NULL,
   primary_key = NULL,
   indexes = NULL,
+  include_records = FALSE,
   url = get_default_url(),
   key = get_default_key(),
   as = "list",
@@ -20,13 +21,12 @@ ds_create(
 )
 }
 \arguments{
-\item{resource_id}{(string) Resource id that the data is going to be stored
-against.}
+\item{resource_id}{(string) Resource id that stores the data.}
 
-\item{resource}{(dictionary) Resource dictionary that is passed to
-\code{\link[=resource_create]{resource_create()}}. Use instead of \code{resource_id} (optional)}
+\item{resource}{(dictionary) Resource dictionary for
+\code{\link[=resource_create]{resource_create()}}. Use it instead of \code{resource_id} (optional)}
 
-\item{force}{(logical) Set to \code{TRUE} to edit a read-only resource.
+\item{force}{(logical) To edit a read-only resource, set to \code{TRUE}.
 Default: \code{FALSE}}
 
 \item{aliases}{(character) Names for read only aliases of the resource.
@@ -34,48 +34,60 @@ Default: \code{FALSE}}
 
 \item{fields}{(list) Fields/columns and their extra metadata. (optional)}
 
-\item{records}{(list) The data, eg: \verb{[\{"dob": "2005", "some_stuff": ["a", "b"]\}]} (optional)}
+\item{records}{(list) The data, for example: \verb{[\{"dob": "2005", "some_stuff": ["a", "b"]\}]} (optional)}
 
 \item{primary_key}{(character) Fields that represent a unique key (optional)}
 
 \item{indexes}{(character) Indexes on table (optional)}
 
-\item{url}{Base url to use. Default: https://data.ontario.ca/ See
+\item{include_records}{(logical) If \code{TRUE}, CKAN 2.12+ returns the actual
+inserted records (including \verb{_id} values and transformations) in the
+response. Default: \code{FALSE}. See
+\url{https://github.com/ckan/ckan/pull/8684}. Note: bulk inserts with
+\code{include_records = TRUE} can hit a server-side error on CKAN 2.12.0; use
+a single record or \code{\link[=ds_upsert]{ds_upsert()}} with \code{include_records = TRUE} instead
+when affected.}
+
+\item{url}{Base URL to use. Default: https://demo.ckan.org/. See
 also \code{\link{ckanr_setup}} and \code{\link{get_default_url}}.}
 
-\item{key}{A privileged CKAN API key, Default: your key set with
+\item{key}{A privileged CKAN API key. Default: your key set with
 \code{\link{ckanr_setup}}}
 
 \item{as}{(character) One of list (default), table, or json. Parsing with
-table option uses \code{jsonlite::fromJSON(..., simplifyDataFrame = TRUE)},
-which attempts to parse data to data.frame's when possible, so the result
+the table option uses \code{jsonlite::fromJSON(..., simplifyDataFrame = TRUE)},
+which attempts to parse data to data.frame's when possible. The result
 can vary from a vector, list or data.frame. (required)}
 
-\item{...}{Curl args passed on to \code{\link[crul]{verb-POST}} (optional)}
+\item{...}{Extra curl arguments. The function passes them to \code{\link[crul]{verb-POST}} (optional)}
+}
+\value{
+A list (default), table, or JSON string with the CKAN response,
+controlled by the \code{as} parameter.
 }
 \description{
-BEWARE: This function still doesn't quite work yet.
+BEWARE: This function does not work yet.
 }
 \examples{
 \dontrun{
-ckanr_setup(url = "https://demo.ckan.org/",
-  key = getOption("ckan_demo_key"))
+ckanr_setup(
+  url = "https://demo.ckan.org/",
+  key = getOption("ckan_demo_key")
+)
 
 # create a package
-(res <- package_create("foobarrrrr", author="Jane Doe"))
+(res <- package_create("foobarrrrr", author = "Jane Doe"))
 
 # then create a resource
 file <- system.file("examples", "actinidiaceae.csv", package = "ckanr")
-(xx <- resource_create(package_id = res$id,
-                       description = "my resource",
-                       name = "bears",
-                       upload = file,
-                       rcurl = "http://google.com"
+(xx <- resource_create(
+  package_id = res$id,
+  description = "my resource",
+  name = "bears",
+  upload = file,
+  rcurl = "http://google.com"
 ))
 ds_create(resource_id = xx$id, records = iris, force = TRUE)
 resource_show(xx$id)
 }
-}
-\references{
-http://bit.ly/ds_create
 }

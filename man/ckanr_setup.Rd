@@ -5,7 +5,7 @@
 \title{Configure default CKAN settings}
 \usage{
 ckanr_setup(
-  url = "https://data.ontario.ca/",
+  url = "https://demo.ckan.org/",
   key = NULL,
   test_url = NULL,
   test_key = NULL,
@@ -18,7 +18,7 @@ ckanr_setup(
 )
 }
 \arguments{
-\item{url}{A CKAN URL (optional), default: https://data.ontario.ca}
+\item{url}{A CKAN URL (optional), default: https://demo.ckan.org/}
 
 \item{key}{A CKAN API key (optional, character)}
 
@@ -42,47 +42,54 @@ create datasets at \code{test_url}}
 ("SKIP") writing tests in case of problems with the configured test CKAN.}
 
 \item{proxy}{an object of class \code{request} from a call to
-\code{\link[crul:proxies]{crul::proxy()}}}
+\code{\link[crul:proxy]{crul::proxy()}}}
+}
+\value{
+(invisible) Called for its side effects; sets default and test
+CKAN settings in environment variables and returns invisibly.
 }
 \description{
 Configure default CKAN settings
 }
 \details{
-\code{\link[=ckanr_setup]{ckanr_setup()}} sets CKAN connection details. ckanr's functions
-default to use the default URL and API key unless specified explicitly.
+\code{\link[=ckanr_setup]{ckanr_setup()}} sets CKAN connection details. If you do not specify
+a URL or key, the functions use the default URL and API key.
 
-ckanr's automated tests require a valid CKAN URL, a privileged API key
-for that URL, plus the IDs of an existing dataset and an existing resource,
-respectively.
+ckanr automated tests require a valid CKAN URL, a privileged API key
+for that URL, and the IDs of an existing dataset and an existing resource.
 
-The writing tests (create, update, delete) can fail for two reasons:
-failures in ckanr's code which the tests aim to detect,
-or failures in the configured CKAN, which are not necessarily a problem
-with ckanr's code but prevent the tests to prove otherwise.
+The writing tests (create, update, delete) can fail for two reasons.
+One reason is failures in ckanr code. The tests aim to detect these failures.
+The other reason is failures in the configured CKAN. These failures are
+not necessarily a problem with ckanr code, but they stop the tests
+from proving otherwise.
 
-Setting \code{test_behaviour} to \code{"SKIP"} will allow writing tests to skip
-if the configured test CKAN fails. This is desirable to e.g. test the other
-functions even if the tester has no write access to a CKAN instance.
+If you set \code{test_behaviour} to \code{"SKIP"}, writing tests skip
+when the configured test CKAN fails. This helps you test the other
+functions even when you have no write access to a CKAN instance.
 
-Setting \code{test_behaviour} to \code{"FAIL"} will let the tester find any
+If you set \code{test_behaviour} to \code{"FAIL"}, the tester finds
 problems with both the configured test CKAN and the writing functions.
 }
 \examples{
 # CKAN users without admin/editor privileges could run:
-ckanr_setup(url = "https://data.ontario.ca/")
+ckanr_setup(url = "https://demo.ckan.org/")
 
 # Privileged CKAN editor/admin users can run:
-ckanr_setup(url = "https://data.ontario.ca/", key = "some-CKAN-API-key")
+ckanr_setup(url = "https://demo.ckan.org/", key = "some-CKAN-API-key")
 
-# ckanR developers/testers can run:
-ckanr_setup(url = "https://data.ontario.ca/", key = "some-CKAN-API-key",
-           test_url = "http://test-ckan.gov/",test_key = "test-ckan-API-key",
-           test_did = "test-ckan-dataset-id",test_rid = "test-ckan-resource-id",
-           test_gid = "test-group-name", test_oid = "test-organzation-name",
-           test_behaviour = "FAIL")
+# ckanR developers/testers can either use the Codespaces/devcontainer test suite
+# which automatically sets up all test credentials, or run:
+ckanr_setup(
+  url = "https://demo.ckan.org/", key = "some-CKAN-API-key",
+  test_url = "http://test-ckan.gov/", test_key = "test-ckan-API-key",
+  test_did = "test-ckan-dataset-id", test_rid = "test-ckan-resource-id",
+  test_gid = "test-group-name", test_oid = "test-organzation-name",
+  test_behaviour = "FAIL"
+)
 
 # Not specifying the default CKAN URL will reset the CKAN URL to its default
-# "https://data.ontario.ca/":
+# "https://demo.ckan.org/":
 ckanr_setup()
 
 # set a proxy

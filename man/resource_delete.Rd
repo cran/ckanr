@@ -12,10 +12,13 @@ resource_delete(id, url = get_default_url(), key = get_default_key(), ...)
 \item{url}{Base url to use. Default: https://data.ontario.ca
 See also \code{\link[=ckanr_setup]{ckanr_setup()}} and \code{\link[=get_default_url]{get_default_url()}}.}
 
-\item{key}{A privileged CKAN API key, Default: your key set with
+\item{key}{A privileged CKAN API key. Default: your key set with
 \code{\link{ckanr_setup}}}
 
 \item{...}{Curl args passed on to \link[crul:verb-POST]{crul::verb-POST} (optional)}
+}
+\value{
+(logical) TRUE when the function deletes the resource successfully.
 }
 \description{
 Delete a resource.
@@ -31,10 +34,10 @@ ckanr_setup(url = "https://demo.ckan.org/", key = Sys.getenv("CKAN_DEMO_KEY"))
 # then create a resource
 file <- system.file("examples", "actinidiaceae.csv", package = "ckanr")
 (xx <- resource_create(res,
-                       description = "my resource",
-                       name = "bears",
-                       upload = file,
-                       rcurl = "http://google.com"
+  description = "my resource",
+  name = "bears",
+  upload = file,
+  rcurl = "http://google.com"
 ))
 
 # delete the resource

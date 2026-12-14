@@ -10,21 +10,29 @@ as.ckan_related(x, ...)
 is.ckan_related(x)
 }
 \arguments{
-\item{x}{Variety of things, character, list, or ckan_related class object}
+\item{x}{One of character, list, or ckan_related class object}
 
-\item{...}{Further args passed on to \code{\link[=related_show]{related_show()}} if character given}
+\item{...}{Extra arguments. If \code{x} is character, the function passes them
+on to \code{\link[=related_show]{related_show()}}}
+}
+\value{
+A \code{ckan_related} object, a list with S3 class \code{ckan_related}.
 }
 \description{
 ckan_related class helpers
 }
 \examples{
 \dontrun{
-ckanr_setup(url = "https://demo.ckan.org/",
-key = getOption("ckan_demo_key"))
+ckanr_setup(
+  url = "https://demo.ckan.org/",
+  key = getOption("ckan_demo_key")
+)
 
-(x <- package_create("foobbbbbarrrrr") \%>\%
-   related_create(title = "my resource",
-                  type = "visualization"))
+(x <- package_create("foobbbbbarrrrr") |>
+  related_create(
+    title = "my resource",
+    type = "visualization"
+  ))
 
 # create item class from only an item ID
 as.ckan_related(x$id)

@@ -15,33 +15,36 @@ organization_purge(
 \arguments{
 \item{id}{(character) name or id of the organization}
 
-\item{url}{Base url to use. Default: https://data.ontario.ca/ See
+\item{url}{Base URL to use. Default: https://demo.ckan.org/. See
 also \code{\link{ckanr_setup}} and \code{\link{get_default_url}}.}
 
-\item{key}{A privileged CKAN API key, Default: your key set with
+\item{key}{A privileged CKAN API key. Default: your key set with
 \code{\link{ckanr_setup}}}
 
 \item{as}{(character) One of list (default), table, or json. Parsing with
-table option uses \code{jsonlite::fromJSON(..., simplifyDataFrame = TRUE)},
-which attempts to parse data to data.frame's when possible, so the result
+the table option uses \code{jsonlite::fromJSON(..., simplifyDataFrame = TRUE)},
+which attempts to parse data to data.frame's when possible. The result
 can vary from a vector, list or data.frame. (required)}
 
-\item{...}{Curl args passed on to \code{\link[crul]{verb-POST}} (optional)}
+\item{...}{Extra curl arguments. The function passes them to \code{\link[crul]{verb-POST}} (optional)}
 }
 \value{
-an empty list on success
+A list (default), table, or JSON string with the CKAN response,
+controlled by the \code{as} parameter.
 }
 \description{
-IMPORTANT: You must be a sysadmin to purge an organization. Once an
-organization is purged, it is permanently removed from the system.
+IMPORTANT: You must be a sysadmin to purge an organization. Once you purge
+an organization, the system removes it permanently.
 }
 \examples{
 \dontrun{
-ckanr_setup(url = "https://demo.ckan.org", key=getOption("ckan_demo_key"))
+ckanr_setup(url = "https://demo.ckan.org", key = getOption("ckan_demo_key"))
 
 # create an organization
-(res <- organization_create("foobar", title = "Foo bars",
-  description = "love foo bars"))
+(res <- organization_create("foobar",
+  title = "Foo bars",
+  description = "love foo bars"
+))
 
 # delete the organization just created
 res$id

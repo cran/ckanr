@@ -3,25 +3,29 @@
 #' @name ckan_classes
 #'
 #' @section The classes:
-#' 
+#'
 #' - ckan_package - CKAN package
 #' - ckan_resource - CKAN resource
+#' - ckan_resource_view - CKAN resource view
 #' - ckan_related - CKAN related item
+#' - ckan_file - CKAN file (first-class file entities, CKAN 2.12+)
 #'
 #' @section Coercion:
-#' The functions `as.ckan_*()` for each CKAN object type coerce something
-#' to a S3 class of that type. For example, you can coerce a package ID as a
+#' The `as.ckan_*()` functions for each CKAN object type coerce an object
+#' to an S3 class of that type. For example, you can coerce a package ID as a
 #' character string into an `ckan_package` object by calling
 #' `as.ckan_package(<id>`.
 #'
 #' @section Testing for classes:
-#' To test whether an object is of a particular `ckan_*` class, there is a
-#' `is._ckan_*()` function for all of the classes listed above. You can use
-#' one of those functions to get a logical back, `TRUE` or `FALSE`.
+#' To test the class of an object, use an `is._ckan_*()` function for the
+#' classes listed above. The function returns `TRUE` or `FALSE`.
 #'
 #' @section Manipulation:
-#' These are simple S3 classes, basically an R list with an attached class
-#' so we can know what to do with the object and have flexible inputs and
-#' outputs from functions. You can edit one of these classes yourself
-#' by simply changing values in the list.
+#' These are S3 classes. Each class is an R list with an attached class.
+#' The class tells functions what to do with the object. Functions accept
+#' flexible inputs and return flexible outputs. You can edit one of these
+#' classes yourself by changing values in the list.
+#'
+#' @seealso [as.ckan_package()], [as.ckan_resource()],
+#' [as.ckan_resource_view()], [as.ckan_related()], [as.ckan_file()]
 NULL

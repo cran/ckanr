@@ -10,19 +10,25 @@ as.ckan_tag(x, ...)
 is.ckan_tag(x)
 }
 \arguments{
-\item{x}{Variety of things, character, list, or ckan_tag class object}
+\item{x}{One of character, list, or ckan_tag class object}
 
-\item{...}{Further args passed on to \code{\link[=tag_show]{tag_show()}} if character given}
+\item{...}{Extra arguments. If \code{x} is character, the function passes them
+on to \code{\link[=tag_show]{tag_show()}}}
+}
+\value{
+A \code{ckan_tag} object, a list with S3 class \code{ckan_tag}.
 }
 \description{
 ckan_tag class helpers
 }
 \examples{
 \dontrun{
-ckanr_setup(url = "https://demo.ckan.org/",
-key = getOption("ckan_demo_key"))
+ckanr_setup(
+  url = "https://demo.ckan.org/",
+  key = getOption("ckan_demo_key")
+)
 
-(tags <- tag_search(query = 'ta'))
+(tags <- tag_search(query = "ta"))
 tags[[3]]
 
 # create item class from only an item ID

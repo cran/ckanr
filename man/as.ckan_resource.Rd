@@ -10,19 +10,25 @@ as.ckan_resource(x, ...)
 is.ckan_resource(x)
 }
 \arguments{
-\item{x}{Variety of things, character, list, or ckan_package class object}
+\item{x}{One of character, list, or ckan_package class object}
 
-\item{...}{Further args passed on to \code{\link[=resource_show]{resource_show()}} if character given}
+\item{...}{Extra arguments. If \code{x} is character, the function passes them
+on to \code{\link[=resource_show]{resource_show()}}}
+}
+\value{
+A \code{ckan_resource} object, a list with S3 class \code{ckan_resource}.
 }
 \description{
 ckan_resource class helpers
 }
 \examples{
 \dontrun{
-ckanr_setup(url = "https://demo.ckan.org/",
-key = getOption("ckan_demo_key"))
+ckanr_setup(
+  url = "https://demo.ckan.org/",
+  key = getOption("ckan_demo_key")
+)
 
-(resrcs <- resource_search(q = 'name:data'))
+(resrcs <- resource_search(q = "name:data"))
 resrcs$results
 resrcs$results[[3]]
 

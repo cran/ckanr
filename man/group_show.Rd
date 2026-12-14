@@ -2,11 +2,12 @@
 % Please edit documentation in R/group_show.R
 \name{group_show}
 \alias{group_show}
-\title{Show a package}
+\title{Show a group}
 \usage{
 group_show(
   id,
   include_datasets = TRUE,
+  include_users = TRUE,
   url = get_default_url(),
   key = get_default_key(),
   as = "list",
@@ -19,26 +20,37 @@ group_show(
 \item{include_datasets}{(logical) Include a list of the group's datasets.
 Default: \code{TRUE}}
 
-\item{url}{Base url to use. Default: https://data.ontario.ca/ See
+\item{include_users}{(logical) Include the group's users. CKAN 2.12 changed
+the server default to \code{FALSE} regardless of the
+\code{ckan.auth.public_user_details} setting
+(\url{https://github.com/ckan/ckan/pull/9232}); ckanr defaults to \code{TRUE} to
+preserve the historical behavior. The parameter is accepted on all
+supported CKAN versions (2.9, 2.10, 2.11, 2.12).}
+
+\item{url}{Base URL to use. Default: https://demo.ckan.org/. See
 also \code{\link{ckanr_setup}} and \code{\link{get_default_url}}.}
 
-\item{key}{A privileged CKAN API key, Default: your key set with
+\item{key}{A privileged CKAN API key. Default: your key set with
 \code{\link{ckanr_setup}}}
 
 \item{as}{(character) One of list (default), table, or json. Parsing with
-table option uses \code{jsonlite::fromJSON(..., simplifyDataFrame = TRUE)},
-which attempts to parse data to data.frame's when possible, so the result
+the table option uses \code{jsonlite::fromJSON(..., simplifyDataFrame = TRUE)},
+which attempts to parse data to data.frame's when possible. The result
 can vary from a vector, list or data.frame. (required)}
 
-\item{...}{Curl args passed on to \code{\link[crul]{verb-POST}} (optional)}
+\item{...}{Extra curl arguments. The function passes them to \code{\link[crul]{verb-POST}} (optional)}
+}
+\value{
+A list (default), table, or JSON string with the CKAN response,
+controlled by the \code{as} parameter.
 }
 \description{
-Show a package
+Show a group
 }
 \details{
-By default the help and success slots are dropped, and only the
-result slot is returned. You can request raw json with \code{as = 'json'}
-then parse yourself to get the help slot.
+By default the function drops the help and success slots. It returns
+only the result slot. If you want raw json, request \code{as = 'json'}.
+Then you parse the result yourself to get the help slot.
 }
 \examples{
 \dontrun{
@@ -51,7 +63,7 @@ group_show(res[[1]]$name)
 group_show(res[[1]])
 
 # return different data formats
-group_show(res[[1]]$name, as = 'json')
-group_show(res[[1]]$name, as = 'table')
+group_show(res[[1]]$name, as = "json")
+group_show(res[[1]]$name, as = "table")
 }
 }

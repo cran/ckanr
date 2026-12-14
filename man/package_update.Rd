@@ -19,41 +19,66 @@ package_update(
 
 \item{id}{(character) Package identifier}
 
-\item{http_method}{(character) which HTTP method (verb) to use; one of
-"GET" or "POST". Default: "GET"}
+\item{http_method}{(character) Which HTTP method (verb) to use. Use one of "GET" or
+"POST". Default: "GET"}
 
-\item{url}{Base url to use. Default: https://data.ontario.ca/ See
+\item{url}{Base URL to use. Default: https://demo.ckan.org/. See
 also \code{\link{ckanr_setup}} and \code{\link{get_default_url}}.}
 
-\item{key}{A privileged CKAN API key, Default: your key set with
+\item{key}{A privileged CKAN API key. Default: your key set with
 \code{\link{ckanr_setup}}}
 
 \item{as}{(character) One of list (default), table, or json. Parsing with
-table option uses \code{jsonlite::fromJSON(..., simplifyDataFrame = TRUE)},
-which attempts to parse data to data.frame's when possible, so the result
+the table option uses \code{jsonlite::fromJSON(..., simplifyDataFrame = TRUE)},
+which attempts to parse data to data.frame's when possible. The result
 can vary from a vector, list or data.frame. (required)}
 
-\item{...}{Curl args passed on to \code{\link[crul]{verb-POST}} (optional)}
+\item{...}{Extra curl arguments. The function passes them to \code{\link[crul]{verb-POST}} (optional)}
+}
+\value{
+A list (default), table, or JSON string with the CKAN response,
+controlled by the \code{as} parameter.
 }
 \description{
-Update a package
+This function updates all package metadata fields.
+Each update sets the metadata key "last_updated".
+
+On CKAN < 2.12 the function overwrites any omitted metadata fields:
+any metadata fields missing from \code{x} are deleted in the package. On
+CKAN 2.12 and later the internal \code{allow_partial_update} context was
+removed (\url{https://github.com/ckan/ckan/pull/8155}): calling
+\code{package_update()} without \code{resources} now keeps existing resources
+instead of wiping them. To partially update nested fields on any
+version, prefer \code{\link[=package_patch]{package_patch()}} or \code{\link[=package_revise]{package_revise()}}.
+
+CKAN 2.12+ also reports whether the update made a real change via a
+\code{changed_entities} envelope value
+(\url{https://github.com/ckan/ckan/pull/8407}); the value is part of the
+returned payload when the server provides it.
 }
 \examples{
 \dontrun{
 # Setup
 ckanr_setup(url = "https://demo.ckan.org/", key = getOption("ckan_demo_key"))
 
-# Create a package
-(pkg <- package_create("hello-world11", author="Jane Doe"))
+# Step 1: get the dataset details as R list
+ds_id <- "my-dataset-id-md5-hash"
+ds <- ckanr::package_show(ds_id, as = "table")
 
-# Next show the package to see the fields
-(res <- package_show(pkg$id))
+# Step 2: update selected fields
+ds$title <- "An updated title"
+ds$description <- "Only title and description have been updated."
+# ds contains all other package data, including tags and resources
 
-## update just chosen things
-# Make some changes
-x <- list(maintainer_email = "heythere2@things.com")
+# Step 3a: Update the dataset on CKAN with locally modified metadata `ds`
+result <- ckanr::package_update(ds, ds_id)
+# Replace existing package metadata
 
-# Then update the packge
-package_update(x, pkg$id)
+# Step 3b: Possible or intended data loss on CKAN < 2.12
+# Any metadata fields missing from `ds` will be deleted in the package
+# (on CKAN 2.12+ omitted `resources` are kept; use package_patch() or
+# package_revise() for partial updates on any version)
+del(ds$description)
+result_with_deleted_description <- ckanr::package_update(ds, ds_id)
 }
 }

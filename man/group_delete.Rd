@@ -12,10 +12,13 @@ group_delete(id, url = get_default_url(), key = get_default_key(), ...)
 \item{url}{Base url to use. Default: https://data.ontario.ca
 See also \code{\link[=ckanr_setup]{ckanr_setup()}} and \code{\link[=get_default_url]{get_default_url()}}}
 
-\item{key}{A privileged CKAN API key, Default: your key set with
+\item{key}{A privileged CKAN API key. Default: your key set with
 \code{\link{ckanr_setup}}}
 
-\item{...}{Curl args passed on to \link[crul:verb-POST]{crul::verb-POST} (optional)}
+\item{...}{Curl args. The function sends them to \link[crul:verb-POST]{crul::verb-POST} (optional)}
+}
+\value{
+(logical) TRUE on success
 }
 \description{
 Delete a group
@@ -26,14 +29,12 @@ Delete a group
 ckanr_setup(url = "https://demo.ckan.org", key = getOption("ckan_demo_key"))
 
 # create a group
-(res <- group_create("lions", description="A group about lions"))
+(res <- group_create("lions", description = "A group about lions"))
 
 # show the group
 group_show(res$id)
 
 # delete the group
 group_delete(res)
-## or with it's id
-# group_delete(res$id)
 }
 }

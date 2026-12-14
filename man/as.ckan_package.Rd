@@ -10,19 +10,24 @@ as.ckan_package(x, ...)
 is.ckan_package(x)
 }
 \arguments{
-\item{x}{Variety of things, character, list, or ckan_package class object}
+\item{x}{One of character, list, or ckan_package class object}
 
-\item{...}{Further args passed on to \code{\link[=package_show]{package_show()}} if
-character given. In particular, if GET is not supported you can
-try the \code{http_method} parameter to set a different HTTP verb}
+\item{...}{Extra arguments. If \code{x} is character, the function passes them
+on to \code{\link[=package_show]{package_show()}}. If GET is not supported, use the \code{http_method}
+parameter to set a different HTTP verb}
+}
+\value{
+A \code{ckan_package} object, a list with S3 class \code{ckan_package}.
 }
 \description{
 ckan_package class helpers
 }
 \examples{
 \dontrun{
-ckanr_setup(url = "https://demo.ckan.org/",
-  key = getOption("ckan_demo_key"))
+ckanr_setup(
+  url = "https://demo.ckan.org/",
+  key = getOption("ckan_demo_key")
+)
 
 (pkgs <- package_search())
 pkgs$results

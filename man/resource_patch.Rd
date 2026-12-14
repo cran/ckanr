@@ -7,6 +7,7 @@
 resource_patch(
   x,
   id,
+  rcurl = NULL,
   url = get_default_url(),
   key = get_default_key(),
   as = "list",
@@ -18,21 +19,31 @@ resource_patch(
 
 \item{id}{(character) Resource ID to update (required)}
 
-\item{url}{Base url to use. Default: https://data.ontario.ca/ See
+\item{rcurl}{(character) New external URL of the resource, for example
+an ArcGIS link. The function sends it as the resource \code{url} and sets
+\code{url_type} to \code{link}, so CKAN stores a true external link. If \code{x} holds
+its own \code{url_type} item, that value wins. Optional.}
+
+\item{url}{Base URL to use. Default: https://demo.ckan.org/. See
 also \code{\link{ckanr_setup}} and \code{\link{get_default_url}}.}
 
-\item{key}{A privileged CKAN API key, Default: your key set with
+\item{key}{A privileged CKAN API key. Default: your key set with
 \code{\link{ckanr_setup}}}
 
 \item{as}{(character) One of list (default), table, or json. Parsing with
-table option uses \code{jsonlite::fromJSON(..., simplifyDataFrame = TRUE)},
-which attempts to parse data to data.frame's when possible, so the result
+the table option uses \code{jsonlite::fromJSON(..., simplifyDataFrame = TRUE)},
+which attempts to parse data to data.frame's when possible. The result
 can vary from a vector, list or data.frame. (required)}
 
-\item{...}{Curl args passed on to \code{\link[crul]{verb-POST}} (optional)}
+\item{...}{Extra curl arguments. The function passes them to \code{\link[crul]{verb-POST}} (optional)}
+}
+\value{
+A list (default), table, or JSON string with the CKAN response,
+controlled by the \code{as} parameter.
 }
 \description{
-Update a resource's metadata
+To point an existing resource at a new external URL, pass the link
+through \code{rcurl}. If \code{x} also holds a \code{url} item, \code{rcurl} wins.
 }
 \examples{
 \dontrun{
@@ -40,7 +51,7 @@ Update a resource's metadata
 ckanr_setup(url = "https://demo.ckan.org", key = getOption("ckan_demo_key"))
 
 # create a package
-(res <- package_create("twist", author="Alexandria"))
+(res <- package_create("twist", author = "Alexandria"))
 
 # then create a resource
 file <- system.file("examples", "actinidiaceae.csv", package = "ckanr")
@@ -59,5 +70,9 @@ z$description
 extra <- list("extra_key" = "my special value")
 zz <- resource_patch(extra, id = res)
 zz$extra_key
+
+# Point the resource at a new external URL
+zzz <- resource_patch(list(), id = res, rcurl = "https://example.com/data.geojson")
+zzz$url
 }
 }
